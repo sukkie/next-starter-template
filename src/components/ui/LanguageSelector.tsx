@@ -6,6 +6,7 @@ const languages = [
   { code: 'ko' as Locale, label: '한국어', flag: '🇰🇷' },
   { code: 'en' as Locale, label: 'English', flag: '🇺🇸' },
   { code: 'ja' as Locale, label: '日本語', flag: '🇯🇵' },
+  { code: 'zh' as Locale, label: '简体中文', flag: '🇨🇳' },
 ];
 
 export function LanguageSelector() {

@@ -4,8 +4,9 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import koTranslations from '@/locales/ko.json';
 import enTranslations from '@/locales/en.json';
 import jaTranslations from '@/locales/ja.json';
+import zhTranslations from '@/locales/zh.json';
 
-export type Locale = 'ko' | 'en' | 'ja';
+export type Locale = 'ko' | 'en' | 'ja' | 'zh';
 
 type Translations = typeof koTranslations;
 
@@ -13,6 +14,7 @@ const translations: Record<Locale, Translations> = {
   ko: koTranslations,
   en: enTranslations,
   ja: jaTranslations,
+  zh: zhTranslations,
 };
 
 interface LanguageContextType {
@@ -28,7 +30,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const savedLocale = localStorage.getItem('locale') as Locale | null;
-    if (savedLocale && (savedLocale === 'ko' || savedLocale === 'en' || savedLocale === 'ja')) {
+    if (savedLocale && (savedLocale === 'ko' || savedLocale === 'en' || savedLocale === 'ja' || savedLocale === 'zh')) {
       setLocaleState(savedLocale);
     }
   }, []);

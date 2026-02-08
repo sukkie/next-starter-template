@@ -41,6 +41,13 @@
     "gender": "性別",
     "male": "男性",
     "female": "女性",
+    "ageGroup": "年齢層",
+    "teens": "10代",
+    "twenties": "20代",
+    "thirties": "30代",
+    "forties": "40代",
+    "fifties": "50代",
+    "sixties_plus": "60代以上",
     "height": "身長 (cm)",
     "weight": "体重 (kg)",
     "bodyType": "体格",
@@ -89,6 +96,11 @@
   },
   "tpo": {
     "title": "TPOを設定してください",
+    "season": "季節",
+    "spring": "春",
+    "summer": "夏",
+    "fall": "秋",
+    "winter": "冬",
     "time": "時間帯",
     "morning": "朝",
     "afternoon": "午後",
@@ -118,7 +130,10 @@
     "generateImage": "画像生成",
     "download": "ダウンロード",
     "share": "共有",
-    "restart": "最初から"
+    "restart": "最初から",
+    "goToShopping": "ショッピングへ",
+    "cancel": "キャンセル",
+    "confirm": "確認"
   },
   "result": {
     "title": "あなたのためのカスタムコーディネート",
@@ -129,12 +144,21 @@
   },
   "loading": {
     "analyzing": "スタイル分析中...",
-    "analyzingTime": "約30秒〜1分かかります",
+    "analyzingTime": "約20〜40秒かかります",
     "generating": "画像生成中...",
-    "generatingTime": "約30秒〜1分かかります"
+    "generatingTime": "約20〜40秒かかります"
   },
   "imageGenerate": {
     "prompt": "AIおすすめのコーディネート画像を生成しましょう！",
     "description": "分析結果に基づいて実際のコーディネート画像を作成します。"
+  },
+  "shopping": {
+    "title": "ショッピング情報入力",
+    "priceRange": "価格帯",
+    "low": "低価格",
+    "medium": "中価格",
+    "high": "高価格",
+    "preferredBrand": "好みのブランド（任意）",
+    "brandPlaceholder": "例：ユニクロ、ZARA"
   }
 }

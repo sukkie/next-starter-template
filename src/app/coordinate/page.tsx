@@ -28,19 +28,18 @@ export default function Home() {
   // 폼 데이터 상태
   const [bodyInfo, setBodyInfo] = useState<BodyInfo>({
     gender: 'male',
+    ageGroup: 'twenties',
     height: 170,
     weight: 65,
     bodyType: 'average',
     skinTone: 'medium',
-    shoulderWidth: 'average',
     bodyShape: 'rectangle',
   });
 
   const [bodyConcerns, setBodyConcerns] = useState<BodyConcern[]>(['none']);
   const [styles, setStyles] = useState<StyleOption[]>([]);
   const [tpo, setTpo] = useState<TPO>({
-    time: 'afternoon',
-    place: 'cafe',
+    season: 'spring',
     occasion: 'daily',
   });
 
@@ -137,18 +136,17 @@ export default function Home() {
     setImageUrl(undefined);
     setBodyInfo({
       gender: 'male',
+      ageGroup: 'twenties',
       height: 170,
       weight: 65,
       bodyType: 'average',
       skinTone: 'medium',
-      shoulderWidth: 'average',
       bodyShape: 'rectangle',
     });
     setBodyConcerns(['none']);
     setStyles([]);
     setTpo({
-      time: 'afternoon',
-      place: 'cafe',
+      season: 'spring',
       occasion: 'daily',
     });
   };
@@ -242,8 +240,8 @@ export default function Home() {
           <>
             {/* 분석 중 오버레이 */}
             {isAnalyzing && (
-              <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-                <div className="bg-white rounded-2xl p-8 max-w-md mx-4 text-center">
+              <div className="fixed inset-0 bg-white bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50">
+                <div className="bg-white bg-opacity-95 backdrop-blur-md rounded-2xl p-8 max-w-md mx-4 text-center shadow-2xl">
                   <div className="flex justify-center mb-4">
                     <svg className="animate-spin h-12 w-12 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>

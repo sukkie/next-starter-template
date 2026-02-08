@@ -1,11 +1,11 @@
 // 체형 정보 타입
 export type Gender = 'male' | 'female';
 
+export type AgeGroup = 'teens' | 'twenties' | 'thirties' | 'forties' | 'fifties' | 'sixties_plus';
+
 export type BodyType = 'slim' | 'average' | 'chubby' | 'muscular';
 
 export type SkinTone = 'fair' | 'medium' | 'tan' | 'dark';
-
-export type ShoulderWidth = 'narrow' | 'average' | 'broad';
 
 // 성별에 따른 체형 비율
 export type MaleBodyShape = 'inverted_triangle' | 'rectangle' | 'trapezoid' | 'round';
@@ -14,11 +14,11 @@ export type BodyShape = MaleBodyShape | FemaleBodyShape;
 
 export interface BodyInfo {
   gender: Gender;
+  ageGroup: AgeGroup;
   height: number; // cm
   weight: number; // kg
   bodyType: BodyType;
   skinTone: SkinTone;
-  shoulderWidth: ShoulderWidth;
   bodyShape: BodyShape;
 }
 
@@ -46,13 +46,11 @@ export type StyleOption =
   | 'modern';
 
 // TPO
-export type TimeOfDay = 'morning' | 'afternoon' | 'evening' | 'night';
-export type PlaceType = 'office' | 'cafe' | 'restaurant' | 'outdoor' | 'party' | 'date' | 'shopping';
-export type OccasionType = 'daily' | 'meeting' | 'date' | 'party' | 'wedding' | 'interview' | 'casual_outing';
+export type Season = 'spring' | 'summer' | 'fall' | 'winter';
+export type OccasionType = 'daily' | 'meeting' | 'date' | 'party' | 'wedding' | 'interview' | 'casual_outing' | 'office' | 'cafe' | 'restaurant' | 'outdoor' | 'shopping';
 
 export interface TPO {
-  time: TimeOfDay;
-  place: PlaceType;
+  season: Season;
   occasion: OccasionType;
 }
 

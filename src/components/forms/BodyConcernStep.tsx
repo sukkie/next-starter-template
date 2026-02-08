@@ -22,19 +22,14 @@ export function BodyConcernStep({ data, onChange }: BodyConcernStepProps) {
     { value: 'thick_arms', emoji: '💪' },
     { value: 'thick_thighs', emoji: '🦴' },
     { value: 'short_neck', emoji: '👔' },
-    { value: 'none', emoji: '✨' },
   ];
 
   const handleToggle = (concern: BodyConcern) => {
-    if (concern === 'none') {
-      onChange(['none']);
-      return;
-    }
-
     const newData = data.includes(concern)
       ? data.filter((c) => c !== concern)
-      : [...data.filter((c) => c !== 'none'), concern];
+      : [...data, concern];
 
+    // 아무것도 선택 안 하면 ['none']으로 자동 처리
     onChange(newData.length === 0 ? ['none'] : newData);
   };
 
@@ -47,6 +42,9 @@ export function BodyConcernStep({ data, onChange }: BodyConcernStepProps) {
         </CardTitle>
       </CardHeader>
       <CardContent>
+        <p className="text-sm text-gray-500 mb-4">
+          해당하는 항목을 선택해주세요 (선택 안 하면 고민 없음으로 처리됩니다)
+        </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           {concernOptions.map((option) => (
             <button

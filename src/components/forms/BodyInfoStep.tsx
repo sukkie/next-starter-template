@@ -1,11 +1,10 @@
 'use client';
 
 import React from 'react';
-import { BodyInfo, Gender, BodyType, SkinTone, ShoulderWidth, BodyShape } from '@/types/coordinate';
+import { BodyInfo, Gender, AgeGroup, BodyType, SkinTone, BodyShape } from '@/types/coordinate';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 import { BodyShapeIcon } from '@/components/ui/BodyShapeIcon';
-import { ShoulderWidthIcon } from '@/components/ui/ShoulderWidthIcon';
 import { BodyTypeIcon } from '@/components/ui/BodyTypeIcon';
 
 interface BodyInfoStepProps {
@@ -15,6 +14,15 @@ interface BodyInfoStepProps {
 
 export function BodyInfoStep({ data, onChange }: BodyInfoStepProps) {
   const { t } = useLanguage();
+
+  const ageGroupOptions: { value: AgeGroup; label: string; emoji: string }[] = [
+    { value: 'teens', label: t.bodyInfo.teens, emoji: '🧒' },
+    { value: 'twenties', label: t.bodyInfo.twenties, emoji: '👦' },
+    { value: 'thirties', label: t.bodyInfo.thirties, emoji: '👨' },
+    { value: 'forties', label: t.bodyInfo.forties, emoji: '🧔' },
+    { value: 'fifties', label: t.bodyInfo.fifties, emoji: '👴' },
+    { value: 'sixties_plus', label: t.bodyInfo.sixties_plus, emoji: '👵' },
+  ];
 
   const bodyTypeOptions: { value: BodyType; label: string }[] = [
     { value: 'slim', label: t.bodyInfo.slim },
@@ -28,12 +36,6 @@ export function BodyInfoStep({ data, onChange }: BodyInfoStepProps) {
     { value: 'medium', label: t.bodyInfo.medium, color: '#D2B48C' },
     { value: 'tan', label: t.bodyInfo.tan, color: '#C19A6B' },
     { value: 'dark', label: t.bodyInfo.dark, color: '#8B7355' },
-  ];
-
-  const shoulderWidthOptions: { value: ShoulderWidth; label: string }[] = [
-    { value: 'narrow', label: t.bodyInfo.narrow },
-    { value: 'average', label: t.bodyInfo.average },
-    { value: 'broad', label: t.bodyInfo.broad },
   ];
 
   const maleBodyShapeOptions: { value: BodyShape; label: string }[] = [
@@ -97,6 +99,30 @@ export function BodyInfoStep({ data, onChange }: BodyInfoStepProps) {
                 <div className="text-4xl mb-2">👩</div>
                 <div className="font-semibold text-gray-900">{t.bodyInfo.female}</div>
               </button>
+            </div>
+          </div>
+
+          {/* 연령대 */}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-3">
+              {t.bodyInfo.ageGroup}
+            </label>
+            <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
+              {ageGroupOptions.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  onClick={() => handleChange('ageGroup', option.value)}
+                  className={`p-3 rounded-xl border-2 transition-all ${
+                    data.ageGroup === option.value
+                      ? 'border-blue-500 bg-blue-50 shadow-md'
+                      : 'border-gray-200 hover:border-gray-300'
+                  }`}
+                >
+                  <div className="text-2xl mb-1">{option.emoji}</div>
+                  <div className="text-xs font-medium text-gray-900">{option.label}</div>
+                </button>
+              ))}
             </div>
           </div>
 
@@ -186,32 +212,6 @@ export function BodyInfoStep({ data, onChange }: BodyInfoStepProps) {
                     className="w-12 h-12 rounded-full mx-auto mb-2 border-2 border-gray-300"
                     style={{ backgroundColor: option.color }}
                   ></div>
-                  <div className="text-sm font-medium text-gray-900">{option.label}</div>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 어깨 너비 */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-3">
-              {t.bodyInfo.shoulderWidth}
-            </label>
-            <div className="grid grid-cols-3 gap-3">
-              {shoulderWidthOptions.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => handleChange('shoulderWidth', option.value)}
-                  className={`p-4 rounded-xl border-2 transition-all ${
-                    data.shoulderWidth === option.value
-                      ? 'border-blue-500 bg-blue-50 shadow-md text-blue-600'
-                      : 'border-gray-200 hover:border-gray-300 text-gray-600'
-                  }`}
-                >
-                  <div className="flex justify-center mb-2">
-                    <ShoulderWidthIcon width={option.value} className="w-12 h-16" />
-                  </div>
                   <div className="text-sm font-medium text-gray-900">{option.label}</div>
                 </button>
               ))}

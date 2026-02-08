@@ -55,31 +55,31 @@ export async function analyzeStyle(
 ): Promise<CoordinateAnalysis> {
   const accessToken = await getAccessToken(config.credentialsJson);
 
-  const prompt = `당신은 전문 스타일리스트입니다. 다음 정보를 바탕으로 맞춤 스타일링을 제안해주세요.
+  const prompt = `당신은 전문 스타일리스트입니다. 다음 정보를 바탕으로 핵심 포인트만 간결하게 제안해주세요.
 
 체형 정보:
 - 성별: ${formData.bodyInfo.gender}
+- 연령대: ${formData.bodyInfo.ageGroup}
 - 키: ${formData.bodyInfo.height}cm
 - 몸무게: ${formData.bodyInfo.weight}kg
 - 체격: ${formData.bodyInfo.bodyType}
 - 피부톤: ${formData.bodyInfo.skinTone}
-- 어깨 너비: ${formData.bodyInfo.shoulderWidth}
 - 체형 비율: ${formData.bodyInfo.bodyShape}
 
 체형 고민: ${formData.bodyConcerns.join(', ')}
 선호 스타일: ${formData.styles.join(', ')}
-TPO: ${formData.tpo.time} / ${formData.tpo.place} / ${formData.tpo.occasion}
+TPO: ${formData.tpo.season} / ${formData.tpo.occasion}
 
-다음 형식의 JSON으로만 응답해주세요:
+다음 형식의 JSON으로만 응답해주세요. 각 항목은 핵심만 간결하게 작성하세요:
 {
-  "stylingTips": ["팁1", "팁2", "팁3", "팁4", "팁5"],
+  "stylingTips": ["[핵심키워드] 간결한 팁 1줄", "팁2", "팁3"],
   "accessories": [
-    {"name": "액세서리명", "reason": "추천 이유"}
+    {"name": "액세서리명", "reason": "1줄로 간결한 이유"}
   ],
   "colorPalette": [
-    {"name": "색상명", "hex": "#000000", "usage": "사용처"}
+    {"name": "색상명", "hex": "#000000", "usage": "간결한 사용처"}
   ],
-  "comment": "전체적인 스타일 코멘트"
+  "comment": "핵심 포인트 2-3문장으로 간결하게"
 }`;
 
   const requestBody = {
@@ -164,29 +164,63 @@ export async function generateCoordinateImage(
 ): Promise<string> {
   const accessToken = await getAccessToken(config.credentialsJson);
 
-  const isEastAsian = locale === 'ko' || locale === 'ja';
+  const isEastAsian = locale === 'ko' || locale === 'ja' || locale === 'zh';
   const ethnicityDesc = isEastAsian ? 'East Asian' : 'diverse';
+  const genderDesc = formData.bodyInfo.gender === 'male' ? 'male' : 'female';
+  const ageDesc = formData.bodyInfo.ageGroup.replace('_plus', '+');
+  const seasonDesc = formData.tpo.season;
+  const skinToneDesc = formData.bodyInfo.skinTone;
+  const heightDesc = `${formData.bodyInfo.height}cm`;
+  const weightDesc = `${formData.bodyInfo.weight}kg`;
 
-  const prompt = `Create a professional fashion coordination image showing TWO ${ethnicityDesc} models standing side by side on a pure white background (#FFFFFF).
+  // 체형 고민을 스타일링 가이드로 변환
+  const concernsGuide: Record<string, string> = {
+    'protruding_belly': 'Use loose-fitting tops, layered styling, avoid tight shirts',
+    'lower_body_obesity': 'A-line bottoms, wide-leg pants, dark colors for lower body',
+    'small_upper_body': 'Add volume on top with layers, patterns, structured shoulders',
+    'short_legs': 'High-waist bottoms, vertical lines, avoid ankle-length pants',
+    'narrow_shoulders': 'Shoulder details, epaulettes, horizontal stripes on top',
+    'thick_arms': 'Long sleeves, 3/4 sleeves, structured fabrics, avoid sleeveless',
+    'thick_thighs': 'Wide-leg pants, A-line skirts, avoid skinny jeans',
+    'short_neck': 'V-neck, avoid turtlenecks, long necklaces to elongate',
+  };
+
+  const concernsDesc = formData.bodyConcerns
+    .filter(c => c !== 'none' && concernsGuide[c])
+    .map(c => concernsGuide[c])
+    .join('; ');
+
+  const prompt = `Create a professional fashion coordination image showing TWO ${ethnicityDesc} ${genderDesc} models (age: ${ageDesc}, skin tone: ${skinToneDesc}, height: ${heightDesc}, weight: ${weightDesc}) wearing ${seasonDesc} clothing, standing side by side on a pure white background (#FFFFFF).
+
+IMPORTANT: Both models MUST be ${genderDesc}.
 
 Layout: Horizontal split, two models standing next to each other
 Background: Pure white (#FFFFFF)
 Aspect ratio: 16:9 landscape
 
 LEFT MODEL: Formal/Classic style
+- Gender: ${genderDesc}
+- Age group: ${ageDesc}
+- Physical: ${heightDesc} tall, ${weightDesc}, ${skinToneDesc} skin
 - Body type: ${formData.bodyInfo.bodyType}, ${formData.bodyInfo.bodyShape}
 - Outfit: Professional, elegant, classic styling
 - Colors: ${analysis.colorPalette.slice(0, 2).map((c) => c.name).join(', ')}
 - Accessories: ${analysis.accessories.slice(0, 2).map((a) => a.name).join(', ')}
+${concernsDesc ? `- Styling considerations: ${concernsDesc}` : ''}
 
 RIGHT MODEL: Casual/Modern/Colorful style
+- Gender: ${genderDesc}
+- Age group: ${ageDesc}
+- Physical: ${heightDesc} tall, ${weightDesc}, ${skinToneDesc} skin
 - Body type: ${formData.bodyInfo.bodyType}, ${formData.bodyInfo.bodyShape}
 - Outfit: Trendy, contemporary, vibrant styling
 - Colors: ${analysis.colorPalette.slice(2, 4).map((c) => c.name).join(', ')}
 - Accessories: ${analysis.accessories.slice(2, 4).map((a) => a.name).join(', ')}
+${concernsDesc ? `- Styling considerations: ${concernsDesc}` : ''}
 
 Style inspiration: ${formData.styles.join(', ')}
-Occasion: ${formData.tpo.occasion} at ${formData.tpo.place}
+Season: ${seasonDesc}
+Occasion: ${formData.tpo.occasion}
 
 Requirements:
 - Full body shots of both models

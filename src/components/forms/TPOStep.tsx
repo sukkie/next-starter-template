@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { TPO, TimeOfDay, PlaceType, OccasionType } from '@/types/coordinate';
+import { TPO, Season, OccasionType } from '@/types/coordinate';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card';
 
@@ -13,28 +13,23 @@ interface TPOStepProps {
 export function TPOStep({ data, onChange }: TPOStepProps) {
   const { t } = useLanguage();
 
-  const timeOptions: { value: TimeOfDay; emoji: string }[] = [
-    { value: 'morning', emoji: '🌅' },
-    { value: 'afternoon', emoji: '☀️' },
-    { value: 'evening', emoji: '🌆' },
-    { value: 'night', emoji: '🌙' },
-  ];
-
-  const placeOptions: { value: PlaceType; emoji: string }[] = [
-    { value: 'office', emoji: '🏢' },
-    { value: 'cafe', emoji: '☕' },
-    { value: 'restaurant', emoji: '🍽️' },
-    { value: 'outdoor', emoji: '🌳' },
-    { value: 'party', emoji: '🎉' },
-    { value: 'date', emoji: '💑' },
-    { value: 'shopping', emoji: '🛍️' },
+  const seasonOptions: { value: Season; emoji: string }[] = [
+    { value: 'spring', emoji: '🌸' },
+    { value: 'summer', emoji: '☀️' },
+    { value: 'fall', emoji: '🍂' },
+    { value: 'winter', emoji: '❄️' },
   ];
 
   const occasionOptions: { value: OccasionType; emoji: string }[] = [
     { value: 'daily', emoji: '📅' },
+    { value: 'office', emoji: '🏢' },
     { value: 'meeting', emoji: '💼' },
+    { value: 'cafe', emoji: '☕' },
+    { value: 'restaurant', emoji: '🍽️' },
     { value: 'date', emoji: '❤️' },
     { value: 'party', emoji: '🎊' },
+    { value: 'outdoor', emoji: '🌳' },
+    { value: 'shopping', emoji: '🛍️' },
     { value: 'wedding', emoji: '💒' },
     { value: 'interview', emoji: '👔' },
     { value: 'casual_outing', emoji: '🚶' },
@@ -54,19 +49,19 @@ export function TPOStep({ data, onChange }: TPOStepProps) {
       </CardHeader>
       <CardContent>
         <div className="space-y-6">
-          {/* 시간대 */}
+          {/* 계절 */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-3">
-              {t.tpo.time}
+              {t.tpo.season}
             </label>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              {timeOptions.map((option) => (
+              {seasonOptions.map((option) => (
                 <button
                   key={option.value}
                   type="button"
-                  onClick={() => handleChange('time', option.value)}
+                  onClick={() => handleChange('season', option.value)}
                   className={`p-4 rounded-xl border-2 transition-all ${
-                    data.time === option.value
+                    data.season === option.value
                       ? 'border-blue-500 bg-blue-50 shadow-md'
                       : 'border-gray-200 hover:border-gray-300'
                   }`}
@@ -80,33 +75,7 @@ export function TPOStep({ data, onChange }: TPOStepProps) {
             </div>
           </div>
 
-          {/* 장소 */}
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-3">
-              {t.tpo.place}
-            </label>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
-              {placeOptions.map((option) => (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => handleChange('place', option.value)}
-                  className={`p-4 rounded-xl border-2 transition-all ${
-                    data.place === option.value
-                      ? 'border-blue-500 bg-blue-50 shadow-md'
-                      : 'border-gray-200 hover:border-gray-300'
-                  }`}
-                >
-                  <div className="text-3xl mb-2">{option.emoji}</div>
-                  <div className="text-sm font-medium text-gray-900">
-                    {t.tpo[option.value]}
-                  </div>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* 상황 */}
+          {/* 상황/장소 (통합) */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-3">
               {t.tpo.occasion}

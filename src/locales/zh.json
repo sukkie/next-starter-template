@@ -1,0 +1,164 @@
+{
+  "app": {
+    "title": "AI风格搭配师",
+    "subtitle": "为您找到完美的风格"
+  },
+  "landing": {
+    "hero": {
+      "title": "您的完美风格",
+      "subtitle": "AI驱动的个性化时尚搭配",
+      "description": "根据您的体型、肤色和风格偏好，为您推荐最合适的搭配"
+    },
+    "features": {
+      "title": "主要功能",
+      "personalized": {
+        "title": "个性化分析",
+        "description": "针对体型和肤色优化的造型"
+      },
+      "aiPowered": {
+        "title": "AI驱动",
+        "description": "采用最新AI技术的潮流推荐"
+      },
+      "imageGen": {
+        "title": "视觉预览",
+        "description": "以图像形式查看推荐搭配"
+      }
+    },
+    "cta": {
+      "start": "开始风格分析",
+      "learnMore": "了解更多"
+    },
+    "language": "语言"
+  },
+  "steps": {
+    "bodyInfo": "体型信息",
+    "bodyConcern": "体型困扰",
+    "styleSelection": "风格选择",
+    "tpo": "TPO设置"
+  },
+  "bodyInfo": {
+    "title": "请输入您的体型信息",
+    "gender": "性别",
+    "male": "男性",
+    "female": "女性",
+    "ageGroup": "年龄段",
+    "teens": "10多岁",
+    "twenties": "20多岁",
+    "thirties": "30多岁",
+    "forties": "40多岁",
+    "fifties": "50多岁",
+    "sixties_plus": "60岁以上",
+    "height": "身高 (cm)",
+    "weight": "体重 (kg)",
+    "bodyType": "体格",
+    "slim": "瘦",
+    "average": "普通",
+    "chubby": "丰满",
+    "muscular": "肌肉型",
+    "skinTone": "肤色",
+    "fair": "白皙",
+    "medium": "中等",
+    "tan": "小麦色",
+    "dark": "深色",
+    "shoulderWidth": "肩宽",
+    "narrow": "窄",
+    "broad": "宽",
+    "bodyShape": "体型比例",
+    "inverted_triangle": "倒三角形",
+    "rectangle": "矩形",
+    "trapezoid": "梯形",
+    "round": "圆形",
+    "hourglass": "沙漏形",
+    "triangle": "三角形"
+  },
+  "bodyConcern": {
+    "title": "请选择体型困扰（可多选）",
+    "protruding_belly": "腹部突出",
+    "lower_body_obesity": "下半身肥胖",
+    "small_upper_body": "上半身瘦小",
+    "short_legs": "腿短",
+    "narrow_shoulders": "肩窄",
+    "thick_arms": "手臂粗",
+    "thick_thighs": "大腿粗",
+    "short_neck": "脖子短",
+    "none": "无"
+  },
+  "styleSelection": {
+    "title": "请选择您喜欢的风格（可多选）",
+    "casual": "休闲",
+    "formal": "正式",
+    "street": "街头",
+    "minimal": "极简",
+    "vintage": "复古",
+    "sporty": "运动",
+    "romantic": "浪漫",
+    "modern": "现代"
+  },
+  "tpo": {
+    "title": "请设置TPO",
+    "season": "季节",
+    "spring": "春季",
+    "summer": "夏季",
+    "fall": "秋季",
+    "winter": "冬季",
+    "time": "时间",
+    "morning": "早晨",
+    "afternoon": "下午",
+    "evening": "傍晚",
+    "night": "夜晚",
+    "place": "地点",
+    "office": "办公室",
+    "cafe": "咖啡馆",
+    "restaurant": "餐厅",
+    "outdoor": "户外",
+    "party": "派对",
+    "date": "约会",
+    "shopping": "购物",
+    "occasion": "场合",
+    "daily": "日常",
+    "meeting": "会议",
+    "dateOccasion": "约会",
+    "partyOccasion": "派对",
+    "wedding": "婚礼",
+    "interview": "面试",
+    "casual_outing": "休闲外出"
+  },
+  "buttons": {
+    "next": "下一步",
+    "previous": "上一步",
+    "analyze": "分析风格",
+    "generateImage": "生成图像",
+    "download": "下载",
+    "share": "分享",
+    "restart": "重新开始",
+    "goToShopping": "前往购物",
+    "cancel": "取消",
+    "confirm": "确认"
+  },
+  "result": {
+    "title": "为您定制的搭配",
+    "stylingTips": "造型技巧",
+    "accessories": "推荐配饰",
+    "colorPalette": "色彩搭配",
+    "comment": "风格评论"
+  },
+  "loading": {
+    "analyzing": "正在分析风格...",
+    "analyzingTime": "大约需要 20 - 40 秒",
+    "generating": "正在生成图像...",
+    "generatingTime": "大约需要 20 - 40 秒"
+  },
+  "imageGenerate": {
+    "prompt": "生成AI推荐的搭配图像！",
+    "description": "根据分析结果创建实际搭配图像。"
+  },
+  "shopping": {
+    "title": "购物信息输入",
+    "priceRange": "价格区间",
+    "low": "低价",
+    "medium": "中价",
+    "high": "高价",
+    "preferredBrand": "偏好品牌（可选）",
+    "brandPlaceholder": "例如：优衣库、ZARA"
+  }
+}

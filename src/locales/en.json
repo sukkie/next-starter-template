@@ -41,6 +41,13 @@
     "gender": "Gender",
     "male": "Male",
     "female": "Female",
+    "ageGroup": "Age Group",
+    "teens": "Teens",
+    "twenties": "20s",
+    "thirties": "30s",
+    "forties": "40s",
+    "fifties": "50s",
+    "sixties_plus": "60+",
     "height": "Height (cm)",
     "weight": "Weight (kg)",
     "bodyType": "Body Type",
@@ -89,6 +96,11 @@
   },
   "tpo": {
     "title": "Set Your TPO",
+    "season": "Season",
+    "spring": "Spring",
+    "summer": "Summer",
+    "fall": "Fall",
+    "winter": "Winter",
     "time": "Time",
     "morning": "Morning",
     "afternoon": "Afternoon",
@@ -118,7 +130,10 @@
     "generateImage": "Generate Image",
     "download": "Download",
     "share": "Share",
-    "restart": "Start Over"
+    "restart": "Start Over",
+    "goToShopping": "Go to Shopping",
+    "cancel": "Cancel",
+    "confirm": "Confirm"
   },
   "result": {
     "title": "Your Custom Coordinate",
@@ -129,12 +144,21 @@
   },
   "loading": {
     "analyzing": "Analyzing style...",
-    "analyzingTime": "Takes about 30 seconds ~ 1 minute",
+    "analyzingTime": "Takes about 20 - 40 seconds",
     "generating": "Generating image...",
-    "generatingTime": "Takes about 30 seconds ~ 1 minute"
+    "generatingTime": "Takes about 20 - 40 seconds"
   },
   "imageGenerate": {
     "prompt": "Generate your AI-recommended outfit image!",
     "description": "Create a visual representation based on your analysis results."
+  },
+  "shopping": {
+    "title": "Shopping Preferences",
+    "priceRange": "Price Range",
+    "low": "Budget",
+    "medium": "Mid-range",
+    "high": "Premium",
+    "preferredBrand": "Preferred Brand (Optional)",
+    "brandPlaceholder": "e.g., Uniqlo, Zara"
   }
 }
