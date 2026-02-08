@@ -1,0 +1,140 @@
+{
+  "app": {
+    "title": "AIスタイルコーディネーター",
+    "subtitle": "あなたにぴったりのスタイルを見つけます"
+  },
+  "landing": {
+    "hero": {
+      "title": "あなただけの完璧なスタイル",
+      "subtitle": "AIが分析するパーソナライズファッションコーディネート",
+      "description": "体型、肌の色、好みのスタイルを分析して、最も似合うコーディネートをおすすめします"
+    },
+    "features": {
+      "title": "主な機能",
+      "personalized": {
+        "title": "パーソナライズ分析",
+        "description": "体型と肌色に最適化されたスタイリング"
+      },
+      "aiPowered": {
+        "title": "AI搭載",
+        "description": "最新のAI技術でトレンディな提案"
+      },
+      "imageGen": {
+        "title": "ビジュアル提供",
+        "description": "おすすめコーデを画像で確認"
+      }
+    },
+    "cta": {
+      "start": "スタイル分析を始める",
+      "learnMore": "詳しく見る"
+    },
+    "language": "言語選択"
+  },
+  "steps": {
+    "bodyInfo": "体型情報",
+    "bodyConcern": "体型の悩み",
+    "styleSelection": "スタイル選択",
+    "tpo": "TPO設定"
+  },
+  "bodyInfo": {
+    "title": "体型情報を入力してください",
+    "gender": "性別",
+    "male": "男性",
+    "female": "女性",
+    "height": "身長 (cm)",
+    "weight": "体重 (kg)",
+    "bodyType": "体格",
+    "slim": "痩せ型",
+    "average": "普通",
+    "chubby": "ぽっちゃり",
+    "muscular": "筋肉質",
+    "skinTone": "肌の色",
+    "fair": "明るい",
+    "medium": "中間",
+    "tan": "日焼け",
+    "dark": "暗い",
+    "shoulderWidth": "肩幅",
+    "narrow": "狭い",
+    "broad": "広い",
+    "bodyShape": "体型比率",
+    "inverted_triangle": "逆三角形",
+    "rectangle": "長方形",
+    "trapezoid": "台形",
+    "round": "丸型",
+    "hourglass": "砂時計",
+    "triangle": "三角形"
+  },
+  "bodyConcern": {
+    "title": "体型の悩みを選択してください（複数選択可）",
+    "protruding_belly": "お腹の突き出し",
+    "lower_body_obesity": "下半身太り",
+    "small_upper_body": "上半身が小さい",
+    "short_legs": "短い脚",
+    "narrow_shoulders": "狭い肩",
+    "thick_arms": "太い腕",
+    "thick_thighs": "太い太もも",
+    "short_neck": "短い首",
+    "none": "なし"
+  },
+  "styleSelection": {
+    "title": "好みのスタイルを選択してください（複数選択可）",
+    "casual": "カジュアル",
+    "formal": "フォーマル",
+    "street": "ストリート",
+    "minimal": "ミニマル",
+    "vintage": "ヴィンテージ",
+    "sporty": "スポーティー",
+    "romantic": "ロマンティック",
+    "modern": "モダン"
+  },
+  "tpo": {
+    "title": "TPOを設定してください",
+    "time": "時間帯",
+    "morning": "朝",
+    "afternoon": "午後",
+    "evening": "夕方",
+    "night": "夜",
+    "place": "場所",
+    "office": "オフィス",
+    "cafe": "カフェ",
+    "restaurant": "レストラン",
+    "outdoor": "屋外",
+    "party": "パーティー",
+    "date": "デート",
+    "shopping": "ショッピング",
+    "occasion": "シーン",
+    "daily": "日常",
+    "meeting": "会議",
+    "dateOccasion": "デート",
+    "partyOccasion": "パーティー",
+    "wedding": "結婚式",
+    "interview": "面接",
+    "casual_outing": "カジュアルな外出"
+  },
+  "buttons": {
+    "next": "次へ",
+    "previous": "前へ",
+    "analyze": "スタイル分析",
+    "generateImage": "画像生成",
+    "download": "ダウンロード",
+    "share": "共有",
+    "restart": "最初から"
+  },
+  "result": {
+    "title": "あなたのためのカスタムコーディネート",
+    "stylingTips": "スタイリングのヒント",
+    "accessories": "おすすめアクセサリー",
+    "colorPalette": "カラーパレット",
+    "comment": "スタイルコメント"
+  },
+  "loading": {
+    "analyzing": "スタイル分析中...",
+    "analyzingTime": "約30秒〜1分かかります",
+    "generating": "画像生成中...",
+    "generatingTime": "約30秒〜1分かかります"
+  },
+  "imageGenerate": {
+    "prompt": "AIおすすめのコーディネート画像を生成しましょう！",
+    "description": "分析結果に基づいて実際のコーディネート画像を作成します。"
+  }
+}

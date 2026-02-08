@@ -4,6 +4,12 @@
 declare namespace Cloudflare {
 	interface Env {
 		ASSETS: Fetcher;
+		// Vertex AI 인증 정보
+		VERTEX_AI_CREDENTIALS?: string; // JSON 전체를 문자열로 저장
+		// 또는 개별 필드로 저장할 경우:
+		VERTEX_AI_PROJECT_ID?: string;
+		VERTEX_AI_PRIVATE_KEY?: string;
+		VERTEX_AI_CLIENT_EMAIL?: string;
 	}
 }
 interface CloudflareEnv extends Cloudflare.Env {}

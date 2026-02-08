@@ -1,0 +1,140 @@
+{
+  "app": {
+    "title": "AI Style Coordinator",
+    "subtitle": "Find your perfect style"
+  },
+  "landing": {
+    "hero": {
+      "title": "Your Perfect Style",
+      "subtitle": "AI-Powered Personalized Fashion Coordination",
+      "description": "Get tailored outfit recommendations based on your body type, skin tone, and style preferences"
+    },
+    "features": {
+      "title": "Key Features",
+      "personalized": {
+        "title": "Personalized Analysis",
+        "description": "Styling optimized for your body and skin tone"
+      },
+      "aiPowered": {
+        "title": "AI-Powered",
+        "description": "Trendy recommendations with latest AI technology"
+      },
+      "imageGen": {
+        "title": "Visual Preview",
+        "description": "See your recommendations as images"
+      }
+    },
+    "cta": {
+      "start": "Start Style Analysis",
+      "learnMore": "Learn More"
+    },
+    "language": "Language"
+  },
+  "steps": {
+    "bodyInfo": "Body Info",
+    "bodyConcern": "Body Concerns",
+    "styleSelection": "Style Selection",
+    "tpo": "TPO Settings"
+  },
+  "bodyInfo": {
+    "title": "Enter Your Body Information",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "height": "Height (cm)",
+    "weight": "Weight (kg)",
+    "bodyType": "Body Type",
+    "slim": "Slim",
+    "average": "Average",
+    "chubby": "Chubby",
+    "muscular": "Muscular",
+    "skinTone": "Skin Tone",
+    "fair": "Fair",
+    "medium": "Medium",
+    "tan": "Tan",
+    "dark": "Dark",
+    "shoulderWidth": "Shoulder Width",
+    "narrow": "Narrow",
+    "broad": "Broad",
+    "bodyShape": "Body Shape",
+    "inverted_triangle": "Inverted Triangle",
+    "rectangle": "Rectangle",
+    "trapezoid": "Trapezoid",
+    "round": "Round",
+    "hourglass": "Hourglass",
+    "triangle": "Triangle"
+  },
+  "bodyConcern": {
+    "title": "Select Your Body Concerns (Multiple)",
+    "protruding_belly": "Protruding Belly",
+    "lower_body_obesity": "Lower Body Obesity",
+    "small_upper_body": "Small Upper Body",
+    "short_legs": "Short Legs",
+    "narrow_shoulders": "Narrow Shoulders",
+    "thick_arms": "Thick Arms",
+    "thick_thighs": "Thick Thighs",
+    "short_neck": "Short Neck",
+    "none": "None"
+  },
+  "styleSelection": {
+    "title": "Select Your Preferred Styles (Multiple)",
+    "casual": "Casual",
+    "formal": "Formal",
+    "street": "Street",
+    "minimal": "Minimal",
+    "vintage": "Vintage",
+    "sporty": "Sporty",
+    "romantic": "Romantic",
+    "modern": "Modern"
+  },
+  "tpo": {
+    "title": "Set Your TPO",
+    "time": "Time",
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "night": "Night",
+    "place": "Place",
+    "office": "Office",
+    "cafe": "Cafe",
+    "restaurant": "Restaurant",
+    "outdoor": "Outdoor",
+    "party": "Party",
+    "date": "Date",
+    "shopping": "Shopping",
+    "occasion": "Occasion",
+    "daily": "Daily",
+    "meeting": "Meeting",
+    "dateOccasion": "Date",
+    "partyOccasion": "Party",
+    "wedding": "Wedding",
+    "interview": "Interview",
+    "casual_outing": "Casual Outing"
+  },
+  "buttons": {
+    "next": "Next",
+    "previous": "Previous",
+    "analyze": "Analyze Style",
+    "generateImage": "Generate Image",
+    "download": "Download",
+    "share": "Share",
+    "restart": "Start Over"
+  },
+  "result": {
+    "title": "Your Custom Coordinate",
+    "stylingTips": "Styling Tips",
+    "accessories": "Recommended Accessories",
+    "colorPalette": "Color Palette",
+    "comment": "Style Comment"
+  },
+  "loading": {
+    "analyzing": "Analyzing style...",
+    "analyzingTime": "Takes about 30 seconds ~ 1 minute",
+    "generating": "Generating image...",
+    "generatingTime": "Takes about 30 seconds ~ 1 minute"
+  },
+  "imageGenerate": {
+    "prompt": "Generate your AI-recommended outfit image!",
+    "description": "Create a visual representation based on your analysis results."
+  }
+}
